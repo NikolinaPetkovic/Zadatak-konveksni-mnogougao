@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Provera tačke u konveksnom mnogouglu</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Provjera tačke u konveksnom mnogouglu</h1>
+
+        <form method="POST">
+            <label>Broj tjemena mnogougla:</label>
+            <input type="number" name="n" min="3" value="{{ n if n else '' }}" required />
+
+            <label>Tjemena:</label>
+            <textarea name="vertices" rows="8" placeholder="x y">{% for v in vertices %}{{ v[0] }} {{ v[1] }}{% if not loop.last %}
+{% endif %}{% endfor %}</textarea>
+
+            <label>Tačka:</label>
+            <div class="row">
+                <input type="text" name="px" placeholder="x" value="{{ point[0] if point else '' }}" required />
+                <input type="text" name="py" placeholder="y" value="{{ point[1] if point else '' }}" required />
+            </div>
+
+            <div class="row">
+                <button type="submit">Provjeri</button>
+                <button type="button" id="resetBtn">Reset</button>
+            </div>
+        </form>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+        <div class="result">Rezultat: <strong>{{ result }}</strong></div>
+        {% endif %}
+
+        <div class="canvas-wrapper">
+            <canvas id="canvas" width="800" height="600"
+                data-vertices='{{ vertices | tojson }}'
+                data-point='{{ point | tojson }}'>
+            </canvas>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
